@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批量分析结果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/batch_analysis.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/score_details.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>批量分析结果</h1>
+            <p>股票趋势分析结果汇总</p>
+        </div>
+
+        <!-- 返回按钮 -->
+        <div class="back-section">
+            <a href="/" class="back-btn">← 返回主页</a>
+        </div>
+
+        <!-- 分析结果 -->
+        <div class="results-section" id="resultsSection">
+            <div class="results-container">
+                <h3>分析结果</h3>
+                
+                <!-- 统计信息 -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalStocks">0</div>
+                        <div class="stat-label">总股票数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="buySignals">0</div>
+                        <div class="stat-label">买入信号</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="sellSignals">0</div>
+                        <div class="stat-label">卖出信号</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="neutralSignals">0</div>
+                        <div class="stat-label">中性信号</div>
+                    </div>
+                </div>
+
+                <!-- 买入信号股票 -->
+                <div class="signal-section">
+                    <h4>🟢 强烈买入信号股票</h4>
+                    <div class="table-container">
+                        <div class="scrollable-table">
+                            <table class="data-table" id="buySignalsTable">
+                                <thead>
+                                    <tr>
+                                        <th>股票代码</th>
+                                        <th>股票名称</th>
+                                        <th>综合评分</th>
+                                        <th>主要信号</th>
+                                        <th>评分趋势</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卖出信号股票 -->
+                <div class="signal-section">
+                    <h4>🔴 强烈卖出信号股票</h4>
+                    <div class="table-container">
+                        <div class="scrollable-table">
+                            <table class="data-table" id="sellSignalsTable">
+                                <thead>
+                                    <tr>
+                                        <th>股票代码</th>
+                                        <th>股票名称</th>
+                                        <th>综合评分</th>
+                                        <th>主要信号</th>
+                                        <th>评分趋势</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 所有分析结果 -->
+                <div class="signal-section">
+                    <h4>完整分析结果</h4>
+                    <div class="table-container">
+                        <div class="scrollable-table">
+                            <table class="data-table" id="allResultsTable">
+                                <thead>
+                                    <tr>
+                                        <th>股票代码</th>
+                                        <th>股票名称</th>
+                                        <th>综合评分</th>
+                                        <th>趋势判断</th>
+                                        <th>技术信号</th>
+                                        <th>K线形态</th>
+                                        <th>评分趋势</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 导出结果 -->
+                <div class="export-section">
+                    <button class="export-btn" id="exportBtn">导出分析结果</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 错误信息 -->
+        <div class="error" id="errorMessage" style="display: none;"></div>
+    </div>
+
+    <!-- 评分趋势图放大模态框 -->
+    <div class="trend-modal" id="trendModal">
+        <div class="trend-modal-content">
+            <div class="trend-modal-header">
+                <span class="trend-close" id="trendClose">&times;</span>
+            </div>
+            <div class="trend-modal-body" id="trendModalBody">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="{{ url_for('static', filename='js/modules/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/utils.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/score_engine.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/score_details.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/batch_results.js') }}"></script>
+</body>
+</html> 

@@ -1,0 +1,115 @@
+<!-- 趋势分析组件 -->
+<div class="info-section">
+    <h2 class="section-title">趋势分析</h2>
+    
+    <!-- 加载状态 -->
+    <div id="trendAnalysisLoading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <span>正在分析趋势...</span>
+    </div>
+    
+    <!-- 趋势分析内容 -->
+    <div id="trendAnalysisContent" style="display: none;">
+        <!-- K线形态分析 -->
+        <div class="table-container">
+            <div class="table-header">
+                K线形态分析
+            </div>
+            <div class="scrollable-table">
+                <table id="candlestickPatternsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>形态名称</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 技术指标分析 -->
+        <div class="table-container" style="margin-top: 30px;">
+            <div class="table-header">
+                技术指标分析
+            </div>
+            <div class="scrollable-table">
+                <table id="technicalIndicatorsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>指标名称</th>
+                            <th>信号</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 支撑阻力分析 -->
+        <div class="table-container" style="margin-top: 30px;">
+            <div class="table-header">
+                支撑阻力分析
+            </div>
+            <div class="scrollable-table">
+                <table id="supportResistanceTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>类型</th>
+                            <th>价格</th>
+                            <th>强度</th>
+                            <th>被触及次数</th>
+                            <th>当前距离</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 所有支撑阻力位 -->
+        <div class="table-container" style="margin-top: 30px;">
+            <div class="table-header">
+                所有支撑阻力位
+            </div>
+            <div class="scrollable-table">
+                <table id="allLevelsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>类型</th>
+                            <th>价格</th>
+                            <th>强度</th>
+                            <th>被触及次数</th>
+                            <th>距离</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 综合趋势判断结论 -->
+        <div class="analysis-block">
+            <h4>综合趋势判断结论</h4>
+            <div class="conclusion-box">
+                <p id="trendConclusion"></p>
+            </div>
+        </div>
+        
+        <!-- 详细分析总结 -->
+        <div class="analysis-block">
+            <h4>详细分析总结</h4>
+            <div class="summary-box">
+                <p id="detailedSummary"></p>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股票数据分析系统</title>
+    
+    <!-- 外部CSS文件 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- 外部JavaScript库 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部组件 -->
+        {% include 'components/header.html' %}
+        
+        <!-- 搜索组件 -->
+        {% include 'components/search.html' %}
+        
+        <!-- 消息提示区域 -->
+        <div class="content">
+            <div id="errorMsg" class="error"></div>
+            <div id="successMsg" class="success"></div>
+            
+            <!-- 股票数据展示区域 -->
+            <div id="stockData" style="display: none;">
+                <!-- 基本信息组件 -->
+                {% include 'components/basic_info.html' %}
+                
+                <!-- K线图组件 -->
+                {% include 'components/kline_chart.html' %}
+                
+                <!-- 交易数据组件 -->
+                {% include 'components/trading_data.html' %}
+                
+                <!-- 财务数据组件 -->
+                {% include 'components/financial_data.html' %}
+                
+                <!-- 趋势分析组件 -->
+                {% include 'components/trend_analysis.html' %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- 外部JavaScript文件 -->
+    <script src="{{ url_for('static', filename='js/modules/utils.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/ui.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/chart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app_main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/score_comparison.js') }}"></script>
+</body>
+</html> 

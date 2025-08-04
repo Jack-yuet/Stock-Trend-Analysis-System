@@ -1,0 +1,18 @@
+<div class="chart-container">
+    <div class="chart-header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>K线图</span>
+            <div class="period-controls">
+                <select id="periodSelect" class="period-select">
+                    <option value="1y">1年</option>
+                    <option value="3y">3年</option>
+                    <option value="7y">7年</option>
+                </select>
+                <button id="periodBtn" class="period-btn" onclick="updatePeriodData()">绘制K线图</button>
+            </div>
+        </div>
+    </div>
+    <div class="chart-content" id="chartContent" style="display: none;">
+        <div class="chart-placeholder">请选择时间范围查看K线图</div>
+    </div>
+</div>
